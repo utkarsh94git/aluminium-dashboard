@@ -1,0 +1,4 @@
+[
+ {"id":"usdinr","enabled":true,"type":"json","url":"https://api.frankfurter.dev/v1/latest?base=USD&symbols=INR","value_path":["rates","INR"],"date_path":["date"],"prior_url":"https://api.frankfurter.dev/v1/{prev}?base=USD&symbols=INR","label":"ECB reference rate via Frankfurter (daily, not a live market rate)","page":"https://frankfurter.dev"},
+ {"id":"mcx","enabled":false,"type":"regex","url":"https://www.5paisa.com/commodity-trading/mcx-aluminium-price","regex":"REPLACE_WITH_A_PATTERN_WITH_ONE_NUMBER_GROUP_(\\d+\\.?\\d*)","label":"TEMPLATE, UNTESTED: tune the regex with: python fetch_data.py --test mcx"}
+]

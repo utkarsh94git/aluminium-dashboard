@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>India Aluminium Procurement Dashboard (INR)</title>
+<style>
+:root{--bg:#f6f5f1;--card:#fff;--tx:#1d1d1b;--mu:#66655f;--bd:#e0ded6;--up:#b4540a;--upbg:#fdeede;--dn:#17703f;--dnbg:#e3f4ea;--nt:#555;--ntbg:#ecebe6;--un:#7a3db0;--unbg:#f1e8f8;--ac:#1f4fa3}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#151514;--card:#201f1d;--tx:#ecebe6;--mu:#a3a198;--bd:#37352f;--up:#f2a65e;--upbg:#3a2a18;--dn:#6fd09a;--dnbg:#15301f;--nt:#c9c7bf;--ntbg:#2e2d29;--un:#c9a0ec;--unbg:#2d2038;--ac:#8fb4f2}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1100px;margin:0 auto;padding:16px}h1{font-size:1.4rem;margin:0}h2{font-size:1.05rem;margin:22px 0 8px}
+.mu{color:var(--mu);font-size:.85rem}.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}.big{font-size:1.7rem;font-weight:650;margin:2px 0}
+.banner{border-left:4px solid var(--un);background:var(--unbg);padding:10px 12px;border-radius:8px;margin:12px 0;font-size:.9rem}.warn{border-left-color:var(--up);background:var(--upbg)}
+.chip{display:inline-block;padding:2px 9px;border-radius:99px;font-size:.78rem;font-weight:600;white-space:nowrap}
+.bullish{background:var(--upbg);color:var(--up)}.bearish{background:var(--dnbg);color:var(--dn)}.neutral{background:var(--ntbg);color:var(--nt)}.unverified{background:var(--unbg);color:var(--un)}
+.tag{font-size:.72rem;border:1px solid var(--bd);border-radius:6px;padding:1px 6px;color:var(--mu);white-space:nowrap;display:inline-block;margin:2px 2px 0 0}.bad{color:var(--up);border-color:var(--up)}
+.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:860px}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--bd);vertical-align:top;font-size:.86rem}th{color:var(--mu)}
+ul{margin:6px 0 0;padding-left:18px}li{margin:4px 0}a{color:var(--ac)}
+</style></head><body><main>
+<h1>India Industrial Aluminium Procurement Dashboard</h1>
+<div class="mu" id="stamp">Loading data.json …</div>
+<div class="banner warn" id="alert" hidden></div>
+<h2>Overall procurement read</h2><div class="card" id="overall"></div>
+<h2>Parity calculator (INR/kg)</h2><div class="grid" id="calc"></div>
+<h2>Indicators vs prior session / latest period</h2>
+<div class="mu" style="margin-bottom:6px">Signal = pressure on your purchase cost: <span class="chip bullish">Bullish</span> likely to rise (cover earlier), <span class="chip bearish">Bearish</span> likely to ease, <span class="chip neutral">Neutral</span>, <span class="chip unverified">Unverified</span> not rated. "analyst-set" signals come from inputs.json, not a rule.</div>
+<div class="card wrap"><table><thead><tr><th>Indicator</th><th>Latest</th><th>Prior</th><th>Change</th><th>As of / source</th><th>Signal and why</th></tr></thead><tbody id="rows"></tbody></table></div>
+<h2>Key risks</h2><div class="card"><ul id="risks"></ul></div>
+<h2>Procurement actions</h2><div class="card"><ul id="acts"></ul></div>
+<p class="mu">Missing values are left blank, never estimated. India import premium and plant power cost are not publicly verified. Decision-support only, not financial advice.</p>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const f=(n,d=2)=>n==null?"–":Number(n).toLocaleString("en-IN",{minimumFractionDigits:d,maximumFractionDigits:d});
+const fmt=i=>i.display?i.display:i.value==null?"–":f(i.value,Math.abs(i.value)>=1000?0:2)+" "+(i.unit||"");
+const L={bullish:"Bullish",bearish:"Bearish",neutral:"Neutral",unverified:"Unverified"};
+const card=(t,v,s)=>`<div class="card"><div class="mu">${t}</div><div class="big">${v}</div><div class="mu">${s}</div></div>`;
+fetch("data.json?"+Date.now()).then(r=>r.json()).then(d=>{
+ const hrs=(Date.now()-new Date(d.generated_at))/36e5;
+ $("stamp").textContent="Data built "+new Date(d.generated_at).toLocaleString("en-IN")+" · INR unless stated · LME in USD/t";
+ const errs=d.items.filter(i=>i.fetch_error), st=d.items.filter(i=>i.stale);
+ const msgs=[];
+ if(hrs>72)msgs.push("data.json is "+Math.round(hrs/24)+" days old: the scheduled job may have stopped (check the Actions tab).");
+ errs.forEach(i=>msgs.push(i.name+": auto-fetch failed ("+i.fetch_error+"). Showing the last manual value dated "+i.date+"."));
+ st.forEach(i=>msgs.push(i.name+": stale, last dated "+i.date+"."));
+ if(msgs.length){$("alert").hidden=false;$("alert").innerHTML="<b>Data warnings</b><ul>"+msgs.map(m=>"<li>"+esc(m)+"</li>").join("")+"</ul>"}
+ const t=d.tally;
+ $("overall").innerHTML=`<span class="chip bullish" style="font-size:1rem">${esc(d.overall)}</span> <span class="mu">(${t.bullish} bullish · ${t.neutral} neutral · ${t.bearish} bearish · ${t.unverified} unverified)</span><p style="margin:8px 0 0" class="mu">Rule-based tally of the signals below; risks and actions text was last written ${esc(d.text_as_of||"")}.</p>`;
+ const v=d.derived;
+ $("calc").innerHTML=v.computed?card("LME cash-equivalent","₹"+f(v.lme_inr)+"/kg","prior ₹"+f(v.lme_inr_prior)+" · excludes duty, freight, GST")+
+  card("LME 3-month, INR","₹"+f(v.lme3_inr)+"/kg","cash–3M spread $"+f(v.backwardation,0)+"/t (prior $"+f(v.backwardation_prior,0)+")")+
+  card("MCX near-month","₹"+f(v.mcx)+"/kg","prior ₹"+f(v.mcx_prior))+
+  card("MCX minus LME-equivalent (basis)","₹"+f(v.basis)+"/kg · "+f(v.basis_pct,1)+"%","prior ₹"+f(v.basis_prior)+". <b>Not a pure import premium</b>: includes duty, freight, financing, contract-month and timing gaps."+(v.date_mismatch?" Inputs have different dates.":"")):'<div class="card">Missing an input; calculator not shown.</div>';
+ $("rows").innerHTML=d.items.map(i=>`<tr><td><b>${esc(i.name)}</b></td><td>${esc(fmt(i))}</td><td>${i.prior==null?"–":esc(f(i.prior,Math.abs(i.prior)>=1000?0:2))}</td><td>${i.change_pct==null?"–":(i.change_pct>0?"+":"")+i.change_pct+"%"}</td><td>${i.date?esc(i.date):"–"} · ${i.url?`<a href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.source||"source")}</a>`:esc(i.source||"")}<br><span class="tag">${i.auto?"auto-fetched":"manual input"}</span>${i.freq?`<span class="tag">${esc(i.freq)}</span>`:""}${i.stale?'<span class="tag bad">stale</span>':""}${i.fetch_error?'<span class="tag bad">fetch failed</span>':""}</td><td><span class="chip ${i.signal}">${L[i.signal]}</span>${i.judgement?' <span class="tag">analyst-set</span>':""}<br>${esc(i.reason)} ${i.note?esc(i.note):""}</td></tr>`).join("");
+ $("risks").innerHTML=d.risks.map(x=>"<li>"+esc(x)+"</li>").join("");
+ $("acts").innerHTML=d.actions.map(x=>"<li>"+esc(x)+"</li>").join("");
+}).catch(e=>{$("stamp").textContent="Could not load data.json: "+e+". Open this page through GitHub Pages (not as a local file)."});
+</script></main></body></html>
