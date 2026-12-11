@@ -1,24 +1,24 @@
 {
- "generated_at": "2026-12-10T06:17:14+00:00",
- "overall": "Neutral",
+ "generated_at": "2026-12-11T06:09:42+00:00",
+ "overall": "Neutral-to-bullish",
  "tally": {
-  "bullish": 5,
+  "bullish": 6,
   "bearish": 4,
-  "neutral": 4,
+  "neutral": 3,
   "unverified": 2
  },
  "derived": {
   "computed": true,
-  "lme_inr": 269.22125,
-  "lme3_inr": 259.69375,
+  "lme_inr": 270.03619,
+  "lme3_inr": 260.47985,
   "backwardation": 103.0,
   "backwardation_prior": 116.0,
-  "lme_inr_prior": 274.01094,
-  "basis_prior": 30.189059999999984,
+  "lme_inr_prior": 273.8925,
+  "basis_prior": 30.307500000000005,
   "mcx": 302.3,
   "mcx_prior": 304.2,
-  "basis": 33.078750000000014,
-  "basis_pct": 12.286827284250412,
+  "basis": 32.263810000000035,
+  "basis_pct": 11.947957790398405,
   "date_mismatch": true
  },
  "items": [
@@ -26,9 +26,9 @@
    "id": "usdinr",
    "name": "USD/INR",
    "unit": "INR per USD",
-   "value": 92.5,
-   "prior": 92.54,
-   "date": "2026-12-09",
+   "value": 92.78,
+   "prior": 92.5,
+   "date": "2026-12-10",
    "freq": "daily",
    "sign": 1,
    "threshold_pct": 0.2,
@@ -36,11 +36,11 @@
    "url": "https://frankfurter.dev",
    "note": "Weaker rupee raises INR cost of dollar-priced tonnes.",
    "auto": true,
-   "evidence": "https://api.frankfurter.dev/v1/latest?base=USD&symbols=INR -> 92.5",
-   "signal": "neutral",
-   "reason": "-0.04% vs prior is inside the +/-0.2% band.",
+   "evidence": "https://api.frankfurter.dev/v1/latest?base=USD&symbols=INR -> 92.78",
+   "signal": "bullish",
+   "reason": "+0.30% vs prior; pushes cost up.",
    "judgement": false,
-   "change_pct": -0.04,
+   "change_pct": 0.3,
    "age_days": 1,
    "stale": false
   },
@@ -61,7 +61,7 @@
    "reason": "-1.71% vs prior; eases cost.",
    "judgement": false,
    "change_pct": -1.71,
-   "age_days": 7,
+   "age_days": 8,
    "stale": true
   },
   {
@@ -81,7 +81,7 @@
    "reason": "-1.32% vs prior; eases cost.",
    "judgement": false,
    "change_pct": -1.32,
-   "age_days": 7,
+   "age_days": 8,
    "stale": true
   },
   {
@@ -101,7 +101,7 @@
    "reason": "-0.62% vs prior; eases cost.",
    "judgement": false,
    "change_pct": -0.62,
-   "age_days": 6,
+   "age_days": 7,
    "stale": true
   },
   {
@@ -122,7 +122,7 @@
    "reason": "Very thin exchange buffer keeps the nearby market tight.",
    "judgement": true,
    "change_pct": -0.11,
-   "age_days": 7,
+   "age_days": 8,
    "stale": true
   },
   {
@@ -142,7 +142,7 @@
    "reason": "+31.01% vs prior; pushes cost up.",
    "judgement": false,
    "change_pct": 31.01,
-   "age_days": 7,
+   "age_days": 8,
    "stale": true
   },
   {
@@ -162,7 +162,7 @@
    "reason": "-0.20% vs prior is inside the +/-1% band.",
    "judgement": false,
    "change_pct": -0.2,
-   "age_days": 7,
+   "age_days": 8,
    "stale": true
   },
   {
@@ -182,7 +182,7 @@
    "reason": "+149.44% vs prior; pushes cost up.",
    "judgement": false,
    "change_pct": 149.44,
-   "age_days": 40,
+   "age_days": 41,
    "stale": false
   },
   {
@@ -202,7 +202,7 @@
    "reason": "+48.94% vs prior; pushes cost up.",
    "judgement": false,
    "change_pct": 48.94,
-   "age_days": 40,
+   "age_days": 41,
    "stale": false
   },
   {
@@ -224,7 +224,7 @@
    "reason": "+1.8% y/y, Jan-Oct +3.5%; annualising near 46.5 Mt, above the ~45 Mt cap.",
    "judgement": true,
    "change_pct": -1.53,
-   "age_days": 40,
+   "age_days": 41,
    "stale": false
   },
   {
@@ -244,7 +244,7 @@
    "reason": "+0.20% vs prior is inside the +/-1% band.",
    "judgement": false,
    "change_pct": 0.2,
-   "age_days": 10,
+   "age_days": 11,
    "stale": false
   },
   {
@@ -262,7 +262,7 @@
    "reason": "Context indicator; not rated.",
    "judgement": false,
    "change_pct": null,
-   "age_days": 71,
+   "age_days": 72,
    "stale": true
   },
   {
@@ -283,7 +283,7 @@
    "reason": "Held firm while LME and MCX fell: tight spot supply.",
    "judgement": true,
    "change_pct": 0.0,
-   "age_days": 13,
+   "age_days": 14,
    "stale": true
   },
   {
@@ -301,7 +301,7 @@
    "reason": "No verified public value; not rated.",
    "judgement": false,
    "change_pct": null,
-   "age_days": 13,
+   "age_days": 14,
    "stale": true
   },
   {
