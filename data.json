@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-25T05:25:24+00:00",
+ "generated_at": "2026-12-28T05:35:13+00:00",
  "overall": "Neutral",
  "tally": {
   "bullish": 5,
@@ -41,7 +41,7 @@
    "reason": "+0.04% vs prior is inside the +/-0.2% band.",
    "judgement": false,
    "change_pct": 0.04,
-   "age_days": 1,
+   "age_days": 4,
    "stale": false
   },
   {
@@ -61,7 +61,7 @@
    "reason": "-1.71% vs prior; eases cost.",
    "judgement": false,
    "change_pct": -1.71,
-   "age_days": 22,
+   "age_days": 25,
    "stale": true
   },
   {
@@ -81,7 +81,7 @@
    "reason": "-1.32% vs prior; eases cost.",
    "judgement": false,
    "change_pct": -1.32,
-   "age_days": 22,
+   "age_days": 25,
    "stale": true
   },
   {
@@ -101,7 +101,7 @@
    "reason": "-0.62% vs prior; eases cost.",
    "judgement": false,
    "change_pct": -0.62,
-   "age_days": 21,
+   "age_days": 24,
    "stale": true
   },
   {
@@ -122,7 +122,7 @@
    "reason": "Very thin exchange buffer keeps the nearby market tight.",
    "judgement": true,
    "change_pct": -0.11,
-   "age_days": 22,
+   "age_days": 25,
    "stale": true
   },
   {
@@ -142,7 +142,7 @@
    "reason": "+31.01% vs prior; pushes cost up.",
    "judgement": false,
    "change_pct": 31.01,
-   "age_days": 22,
+   "age_days": 25,
    "stale": true
   },
   {
@@ -162,7 +162,7 @@
    "reason": "-0.20% vs prior is inside the +/-1% band.",
    "judgement": false,
    "change_pct": -0.2,
-   "age_days": 22,
+   "age_days": 25,
    "stale": true
   },
   {
@@ -182,7 +182,7 @@
    "reason": "+149.44% vs prior; pushes cost up.",
    "judgement": false,
    "change_pct": 149.44,
-   "age_days": 55,
+   "age_days": 58,
    "stale": true
   },
   {
@@ -202,7 +202,7 @@
    "reason": "+48.94% vs prior; pushes cost up.",
    "judgement": false,
    "change_pct": 48.94,
-   "age_days": 55,
+   "age_days": 58,
    "stale": true
   },
   {
@@ -224,7 +224,7 @@
    "reason": "+1.8% y/y, Jan-Oct +3.5%; annualising near 46.5 Mt, above the ~45 Mt cap.",
    "judgement": true,
    "change_pct": -1.53,
-   "age_days": 55,
+   "age_days": 58,
    "stale": true
   },
   {
@@ -244,7 +244,7 @@
    "reason": "+0.20% vs prior is inside the +/-1% band.",
    "judgement": false,
    "change_pct": 0.2,
-   "age_days": 25,
+   "age_days": 28,
    "stale": false
   },
   {
@@ -262,7 +262,7 @@
    "reason": "Context indicator; not rated.",
    "judgement": false,
    "change_pct": null,
-   "age_days": 86,
+   "age_days": 89,
    "stale": true
   },
   {
@@ -283,7 +283,7 @@
    "reason": "Held firm while LME and MCX fell: tight spot supply.",
    "judgement": true,
    "change_pct": 0.0,
-   "age_days": 28,
+   "age_days": 31,
    "stale": true
   },
   {
@@ -301,7 +301,7 @@
    "reason": "No verified public value; not rated.",
    "judgement": false,
    "change_pct": null,
-   "age_days": 28,
+   "age_days": 31,
    "stale": true
   },
   {
